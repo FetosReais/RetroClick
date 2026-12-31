@@ -1,7 +1,7 @@
 {
   "name": "retroclick",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.5.2",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
     "test": "cargo test && npm run build"

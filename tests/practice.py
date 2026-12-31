@@ -155,6 +155,13 @@ def test(root):
             assert (
                 not demo.locator("#feature").get_attribute("href").endswith("#aurora")
             )
+            # Force an additional capture of the same edition after layout changes.
+            before = ask("list")["items"][0]["id"]
+            demo.evaluate("document.querySelector('#headline').textContent += ' • updated'")
+            panel.wait_for_function(
+                "async id => (await chrome.runtime.sendMessage({op:'list'})).items[0].id !== id",
+                arg=before,
+            )
             demo.keyboard.down("Alt")
             demo.mouse.wheel(0, -110)
             demo.wait_for_function(

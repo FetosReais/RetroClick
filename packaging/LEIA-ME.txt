@@ -1,4 +1,4 @@
-RetroClick 0.5.1 · beta para Windows x64
+RetroClick 0.5.2 · beta para Windows x64
 
 O feed mudou antes do seu clique? Volte alguns segundos e abra o link anterior.
 

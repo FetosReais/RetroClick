@@ -1,6 +1,6 @@
 [package]
 name = "retroclick"
-version = "0.5.1"
+version = "0.5.2"
 license = "MIT"
 description = "Short-lived, local link history for the RetroClick browser extension"
 repository = "https://github.com/FetosReais/RetroClick"

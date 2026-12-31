@@ -703,9 +703,23 @@ function start() {
       entries = res.items
       index = entries[0].emptied ? 0 : Math.min(1, entries.length - 1)
     } else index = Math.max(0, Math.min(entries.length - 1, index + delta))
-    const item = entries[index]
-    const res = await ask('seek', { id: item.id })
+    let item = entries[index]
+    let res = await ask('seek', { id: item.id })
     if (v !== version) return
+    // Fonts and image decoding can generate multiple frames of one edition.
+    // In the guided demo, the first rewind should cross the edition boundary.
+    if (demo && !overlay) {
+      const feature = document.querySelector<HTMLAnchorElement>('#feature')
+      const current = demoSite + '/' + feature?.hash.slice(1)
+      while (
+        index + 1 < entries.length &&
+        res.scene?.blocks.some((block: Block) => block.url === current)
+      ) {
+        item = entries[++index]
+        res = await ask('seek', { id: item.id })
+        if (v !== version) return
+      }
+    }
     if (!res.scene) {
       close()
       return

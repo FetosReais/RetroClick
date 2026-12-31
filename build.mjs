@@ -10,7 +10,7 @@ for (const target of ['chromium', 'firefox']) {
   const manifest = {
     manifest_version: 3,
     name: 'RetroClick',
-    version: '0.5.1',
+    version: '0.5.2',
     description:
       'Rewind a feed and open the link you missed. Temporary local history with the RetroClick desktop app.',
     permissions: ['scripting', 'nativeMessaging', 'storage', 'activeTab'],
