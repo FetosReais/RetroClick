@@ -1,0 +1,52 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: rustup override set stable
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --locked --release
+      - run: python tests/native.py
+      - run: python tests/packaging_test.py
+      - run: python tests/dense.py
+      - if: runner.os == 'Windows'
+        run: |
+          python packaging/pack.py
+          if ($LASTEXITCODE) { throw "Packaging failed" }
+          python -m zipfile -e dist/RetroClick-Windows-x64.zip dist/test-package
+          "RC_PACKAGE=$((Resolve-Path dist/test-package).Path)" >> $env:GITHUB_ENV
+      - if: runner.os != 'macOS'
+        run: python -m pip install playwright
+      - if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: python -m playwright install chromium
+      - if: runner.os != 'macOS'
+        run: python tests/practice.py
+      - if: runner.os == 'Windows'
+        env:
+          RC_PRIVACY: '1'
+        run: python tests/browser.py
