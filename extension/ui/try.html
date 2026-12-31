@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RetroClick · Practice</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="try.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <img src="mark.svg" alt="" width="32" height="32">
+      <strong>RetroClick</strong>
+      <span class="tag" data-pt="Demonstração local">Local demo</span>
+      <div class="task" data-rc-private>
+        <span id="hint" aria-live="polite" data-pt="Conectando ao aplicativo…">Connecting to the app…</span>
+        <button id="retry" hidden data-pt="Tentar de novo">Try again</button>
+        <button id="rewind" hidden data-pt="↶ Voltar no tempo">↶ Rewind</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="publisher">
+      <h1>Outpost</h1>
+      <span data-pt="Um diário de campo">A field journal</span>
+      <button id="refreshFeed" disabled data-pt="↻ Atualizar feed">↻ Refresh feed</button>
+    </div>
+    <div class="cards">
+      <a id="feature" class="article" href="found.html#aurora">
+        <img src="aurora.svg" alt="Aurora" width="1000" height="594">
+        <div class="byline" id="category" data-pt="ISLÂNDIA   /   FOTOGRAFIA">ICELAND   /   PHOTOGRAPHY</div>
+        <h2 id="headline" data-pt="Uma noite sob a aurora">A night under the northern lights</h2>
+      </a>
+      <a id="side" class="article" href="found.html#orbit">
+        <img src="orbit.svg" alt="Saturn" width="620" height="570">
+        <div class="byline" data-pt="ESPAÇO   /   ASTRONOMIA">SPACE   /   ASTRONOMY</div>
+        <h2 data-pt="Os anéis de Saturno">The rings of Saturn</h2>
+      </a>
+    </div>
+    <footer data-rc-private>
+      <span data-pt="Feed fictício. Tudo acontece neste dispositivo.">Sample feed. Everything stays on this device.</span>
+      <button id="restart" data-pt="Recomeçar">Start over</button>
+    </footer>
+  </main>
+  <script src="try.js"></script>
+</body>
+</html>

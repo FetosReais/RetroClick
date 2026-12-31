@@ -1,0 +1,23 @@
+[package]
+name = "retroclick"
+version = "0.5.1"
+license = "MIT"
+description = "Short-lived, local link history for the RetroClick browser extension"
+repository = "https://github.com/FetosReais/RetroClick"
+rust-version = "1.91"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde_json = "1"
+flate2 = "1"
+interprocess = "2.4"
+base64 = "0.22"
+image = {version = "0.25", default-features = false, features = ["jpeg"]}
+url = "2"
+fs2 = "0.4"
+rand = "0.8"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation","Win32_UI_Shell","Win32_UI_WindowsAndMessaging","Win32_Graphics_Gdi","Win32_System_LibraryLoader"] }
+winreg = "0.56"

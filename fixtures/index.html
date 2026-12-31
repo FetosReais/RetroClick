@@ -1,0 +1,6 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>RetroClick • Feed de teste</title>
+<style>body{margin:auto;max-width:920px;background:#faf8f3;color:#222036;font:20px system-ui;padding:28px}h1{letter-spacing:-2px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{color:inherit;text-decoration:none;font-weight:600}img{width:100%;border-radius:16px;display:block;margin-bottom:10px}form{margin:25px 0}button{padding:10px 20px;border:0;border-radius:24px;background:#382065;color:white;font-size:17px;cursor:pointer}</style></head>
+<body><h1>Em destaque</h1><section><a href="/rocket" id="card"><img src="rocket.svg" alt="Foguete"><span>A viagem de oito minutos</span></a><a href="/waves"><img src="waves.svg" alt="Mar"><span>O som das ondas</span></a></section>
+<form data-private><label>Rascunho de teste <input value="PRIVATE_RC_493"></label><span>HIDDEN_RC_892</span></form>
+<button onclick="swap()">Atualizar feed</button>
+<script>function swap(){const card=document.querySelector('#card');card.href='/new';card.firstElementChild.src='waves.svg';card.firstElementChild.alt='Mar';card.lastElementChild.textContent='Marés do Atlântico'}</script></body></html>

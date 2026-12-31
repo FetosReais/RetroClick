@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RetroClick</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="mark.svg" width="30" height="30" alt=""><strong>RetroClick</strong>
+  <small id="health" role="status">...</small>
+  <button id="pause" disabled data-pt="Pausar">Pause</button>
+  <button id="settings" aria-label="Settings" title="Settings" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+    <span id="back" hidden data-pt="Voltar">Back</span>
+  </button>
+</header>
+<main>
+  <section id="play">
+    <div id="access" hidden><span id="domain"></span><button id="site" disabled data-pt="Ativar neste site">Enable on this site</button></div>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" aria-label="Search text or site" placeholder="Search text or site" data-attr="placeholder" data-pt="Buscar texto ou site" maxlength="96" autocomplete="off" spellcheck="false">
+      </div>
+      <select id="scope" aria-label="Scope" title="Scope" data-attr="title" data-pt="Escopo">
+        <option value="all" data-pt="Todas as abas">All tabs</option>
+        <option value="one" data-pt="Somente esta aba">This tab</option>
+      </select>
+      <button id="refresh" title="Refresh history" aria-label="Refresh history" data-attr="title" data-pt="Atualizar histórico">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg>
+      </button>
+    </div>
+    <nav>
+      <button id="timelineView" aria-pressed="true" data-pt="Linha do tempo">Timeline</button>
+      <button id="missing" aria-pressed="false" data-pt="Fora da tela">Off screen</button>
+      <button id="try" class="text" data-pt="Testar demo ↗">Try demo ↗</button>
+    </nav>
+    <div id="preview"></div>
+    <div id="contextBar" hidden>
+      <button id="returnResults" data-pt="← Voltar">← Back</button>
+      <div><b id="contextTitle" dir="auto"></b><span id="contextDestination" dir="ltr"></span></div>
+      <button id="openResult" data-pt="Abrir link ↗" disabled>Open link ↗</button>
+    </div>
+    <div id="sceneInfo">
+      <div class="metadata">
+        <b id="when"></b><span id="source"></span><button id="links" aria-pressed="false" hidden></button>
+      </div>
+      <div class="timeline">
+        <button id="older" title="Older (←)" aria-label="Older" data-attr="title" data-pt="Anterior (←)" disabled>‹</button>
+        <input id="range" type="range" min="0" max="0" value="0" aria-label="Moment" title="Moment" data-attr="title" data-pt="Instante" disabled>
+        <span id="count" aria-live="polite"></span>
+        <button id="newer" title="Newer (→)" aria-label="Newer" data-attr="title" data-pt="Próximo (→)" disabled>›</button>
+      </div>
+    </div>
+    <div id="offInfo" hidden>
+      <b id="offCount" aria-live="polite"></b>
+      <p data-pt="Links ausentes da última prévia de cada aba, inclusive os que saíram da tela ao rolar. Inclui abas fechadas.">Links absent from each tab’s latest preview, including those scrolled past. Also includes closed tabs.</p>
+    </div>
+    <div class="footer">
+      <span><kbd>Alt</kbd> + <span data-pt="roda na página">scroll to rewind</span></span><span id="usage"></span>
+      <button id="clear" class="text" data-pt="Apagar histórico">Clear history</button>
+    </div>
+  </section>
+  <section id="options" hidden>
+    <h2 data-pt="Preferências">Settings</h2>
+    <div id="target"></div>
+    <label><span data-pt="Idioma">Language</span><select id="language">
+      <option value="auto" data-pt="Usar idioma do navegador">Browser default</option>
+      <option value="en">English</option><option value="pt">Português (Brasil)</option>
+    </select></label>
+    <label><span data-pt="Histórico em segundos">History in seconds</span><input id="seconds" type="number" min="10" max="900" required></label>
+    <label><span data-pt="Memória do histórico (MiB)">History memory (MiB)</span><input id="mb" type="number" min="8" max="1024" required></label>
+    <label><span data-pt="Qualidade">Quality</span><select id="quality">
+      <option value="fast" data-pt="Desempenho">Performance</option>
+      <option value="balanced" data-pt="Equilíbrio · adaptativa">Balanced · adaptive</option>
+      <option value="max" data-pt="Qualidade máxima">Maximum quality</option>
+    </select></label>
+    <label><span data-pt="Captura">Capture</span><select id="capture">
+      <option value="active" data-pt="Aba ativa">Active tab</option>
+      <option value="selected" data-pt="Ativa e escolhidas">Active and selected</option>
+      <option value="all" data-pt="Todas as autorizadas">All allowed tabs</option>
+    </select></label>
+    <label><span data-pt="Execução">App lifetime</span><select id="mode">
+      <option value="auto" data-pt="Automático">Automatic</option>
+      <option value="resident" data-pt="Residente nesta sessão">Keep running this session</option>
+      <option value="strict" data-pt="Somente com o navegador">Only while connected</option>
+    </select></label>
+    <label><span data-pt="Recuperar imagens externas">Recover external images</span><input type="checkbox" id="external"></label>
+    <p data-pt="Autoriza consultas HTTPS adicionais para imagens e fundos, sem cookies. O servidor pode ver seu IP, a origem da página e a URL da imagem.">Allows extra HTTPS requests for pictures and backgrounds without cookies. The server may see your IP, the page origin and the image URL.</p>
+    <button id="save" data-pt="Salvar e voltar">Save and return</button>
+    <h3 data-pt="Acesso aos sites">Site access</h3>
+    <div class="tools">
+      <button id="pick" disabled>…</button><button id="exclude" disabled>…</button><button id="exception" disabled>…</button>
+    </div>
+    <p data-pt="A exceção permite caminhos restritos neste site. Campos privados continuam excluídos. A detecção pode falhar. Evite sites confidenciais.">An exception allows restricted paths on this site. Private fields stay excluded. Detection can fail. Avoid confidential sites.</p>
+    <div class="tools">
+      <button id="global" data-pt="Ativar em todos os sites">Allow on all sites</button>
+      <button id="revoke" data-pt="Revogar todos os acessos">Revoke all site access</button>
+    </div>
+    <p id="versions"></p>
+  </section>
+  <output id="notice" aria-live="polite"></output>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

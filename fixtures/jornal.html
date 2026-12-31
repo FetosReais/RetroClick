@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Jornal de bordo</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f2ef;margin:0 auto;padding:32px;max-width:1024px;font:16px/1.55 "Segoe UI",sans-serif;color:#1b2440}
+header{padding:24px 32px;color:white;background:linear-gradient(113deg,#161c3b,#453c94);border-radius:22px}
+h1{font-size:34px;letter-spacing:-1.2px;margin:0;font-weight:700}
+small{font-weight:600;text-transform:uppercase;letter-spacing:2px;color:#ffd898}
+section{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:22px}
+article{border-radius:22px;padding:18px;background:#fff;box-shadow:0 5px 15px rgba(33,39,74,.1);border:1px solid #e3e0dc}
+img{width:100%;height:190px;object-fit:cover;border-radius:12px;display:block}
+a{color:inherit;text-decoration:none}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.6px;margin:16px 0 6px}
+p{margin:0 0 18px;color:#5c6171}
+b{display:inline-block;font-size:14px;padding:7px 15px;border-radius:28px;background:#e6e3ff;color:#443a99}
+</style>
+<header><small>Ciência e cultura</small><h1>Jornal de bordo</h1></header>
+<section><article><a href="/rocket"><img src="/rocket.svg" alt="Foguete"><h2>A viagem de oito minutos</h2></a>
+<p>Da rampa de lançamento à órbita da Terra, os primeiros minutos definem o rumo de uma missão espacial.</p>
+<a href="/rocket"><b>Ver missão →</b></a></article>
+<article><a href="/waves"><img src="/waves.svg" alt="Mar"><h2>O som das ondas</h2></a>
+<p>Uma equipe de campo gravou o encontro das correntes do Atlântico com a costa.</p>
+<a href="/waves"><b>Ouvir relato →</b></a></article></section>
+<div hidden id="noise">0</div>
+<script>
+if(location.pathname==='/visual.html'){
+const tab = new URLSearchParams(location.search).get('tab')
+function update(n){
+ if(n<0)document.querySelector('#noise').textContent=String(n)
+ else {
+    document.querySelector('h1').textContent='Jornal de bordo · '+tab+' · '+n
+    document.querySelector('a').href='/rocket?tab='+tab+'&n='+n
+ }
+}
+const channel=new BroadcastChannel('feed')
+channel.onmessage=e=>update(e.data)
+window.emit=n=>{update(n);channel.postMessage(n)}
+window.update=update
+}else{
+ const button=document.createElement('button')
+ button.textContent='Trocar edição'
+ button.style.cssText='margin:20px 0;background:#342b78;color:white;border:none;padding:12px 20px;border-radius:24px;font:600 15px system-ui;cursor:pointer'
+ document.body.append(button)
+ button.onclick=()=>{
+   const card=document.querySelector('article')
+   card.querySelector('img').src='/waves.svg'
+   card.querySelector('img').alt='Oceano'
+   card.querySelector('h2').textContent='Marés do Atlântico'
+   card.querySelector('p').textContent='Como a Lua e o Sol influenciam o movimento do mar ao longo do dia.'
+   card.querySelector('b').textContent='Ver marés →'
+   for(const link of card.querySelectorAll('a'))link.href='/new'
+   button.textContent='Voltar à primeira edição'
+   button.onclick=()=>location.reload()
+ }
+}
+</script></html>

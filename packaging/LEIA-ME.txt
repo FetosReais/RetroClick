@@ -1,0 +1,22 @@
+RetroClick 0.5.1 · beta para Windows x64
+
+O feed mudou antes do seu clique? Volte alguns segundos e abra o link anterior.
+
+Instalar
+1. Extraia todo o ZIP para uma pasta que você possa manter. A versão beta não tem assinatura digital. Confira a origem e o SHA256SUMS ou compile o código.
+2. Abra retroclick.exe nessa pasta. Leia a confirmação. O instalador registra o aplicativo para seu usuário, sem ativar o início automático.
+3. Use um perfil de teste. Abra brave://extensions ou chrome://extensions. Ative o modo de desenvolvedor, clique em Carregar sem compactação e selecione a pasta chromium.
+4. Fixe o RetroClick na barra de ferramentas. Se aparecer “Sem conexão”, confira a instalação, recarregue a extensão e abra o painel de novo.
+
+Recuperar seu primeiro link
+Abra o painel e clique em Testar demo. Veja a aurora e atualize o feed. Segure Alt e role para cima. Ainda com Alt pressionado, clique na aurora. Confira a mensagem “Link recuperado”. Você também pode usar o botão de voltar no feed de teste. O exemplo é local, sem servidor e sem autorização de sites.
+
+Tente fechar a aba do feed. Abra Fora da tela no painel da extensão e pesquise por “aurora”. Clique em Ver prévia para localizar a matéria na página antiga. Esc volta à busca. Confira o destino e use Abrir link para visitar a página. O histórico expira em até 120 segundos por padrão. O limite de memória pode encurtar esse prazo.
+
+Usar em uma página pública
+Abra o painel sobre a página e clique em Ativar neste site. Se necessário, recarregue a página. A captura começa depois da autorização. A extensão só pode recuperar o que já registrou. Em Preferências é possível escolher as abas, autorizar todos os sites, excluir origens e ajustar tempo e memória. O acesso global alcança páginas sensíveis. Evite-o em perfis pessoais. Os filtros podem falhar. Consulte PRIVACY.md.
+
+A recuperação opcional de imagens externas faz requisições HTTPS adicionais. O servidor pode ver seu IP, a origem e o endereço da imagem. A opção fica desligada por padrão.
+
+Atualizar ou remover
+Apague o histórico pelo painel. Feche o navegador de teste e saia do RetroClick pela bandeja do Windows. Para atualizar, instale o aplicativo e recarregue a extensão da mesma versão. Para remover, exclua a extensão do navegador e rode .\windows.ps1 -Uninstall no PowerShell dentro da pasta extraída. O histórico normal do navegador não é alterado.

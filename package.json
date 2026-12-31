@@ -1,0 +1,15 @@
+{
+  "name": "retroclick",
+  "private": true,
+  "version": "0.5.1",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "cargo test && npm run build"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.30",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
